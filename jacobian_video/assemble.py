@@ -44,7 +44,7 @@ if bgm.exists():
     fc = (f"[1:a]atrim=0:{total:.2f},volume=0.55,afade=t=in:d=2,afade=t=out:st={total-6:.2f}:d=6[m];"
           "[0:a]asplit=2[v1][v2];"
           "[m][v1]sidechaincompress=threshold=0.02:ratio=6:attack=40:release=600:makeup=1[md];"
-          "[v2][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95[a]")
+          "[v2][md]amix=inputs=2:duration=first:normalize=0,alimiter=limit=0.95,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[a]")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(voice), "-i", str(bgm), "-filter_complex", fc,
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
                     "-movflags", "+faststart", str(final)], check=True)

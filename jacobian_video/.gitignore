@@ -3,4 +3,3 @@ __pycache__/
 output/_*
 music/*.wav
 renders/
-output/*.mp4
