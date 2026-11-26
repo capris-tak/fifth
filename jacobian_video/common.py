@@ -71,6 +71,8 @@ def panel(mob: Mobject, buff=0.3, color=PANEL, stroke=MUTED, corner=0.18) -> Rou
 
 def _wrap(text: str, width: int = 27) -> str:
     """Wrap Japanese at <=width chars, preferring to break after punctuation."""
+    if "\n" in text:  # explicit break positions from script.json
+        return text
     if len(text) <= width:
         return text
     best = None
